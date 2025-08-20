@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Recipe Cards</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 id="R">Recipe Card</h1>
+  <section class="internships">
+
+    <!-- Chocolate Cake -->
+    <div class="card" id="div1">
+      <h2>Chocolate Cake</h2>
+      <img src="cake.png" alt="Chocolate Cake" class="recipe-img">
+      <ul>
+        <li>Time: 40 min</li>
+      </ul>
+
+      <button class="toggle-btn toggleIngredients">Show Ingredients</button>
+      <ul class="ingredients hidden">
+        <li>2 cups flour</li>
+        <li>1 cup sugar</li>
+        <li>1/2 cup cocoa powder</li>
+        <li>2 eggs</li>
+        <li>1 cup milk</li>
+        <li>1 tsp baking powder</li>
+      </ul>
+
+      <button class="toggle-btn toggleSteps">Show Steps</button>
+      <ol class="steps hidden">
+        <li>Preheat oven to 180°C.</li>
+        <li>Mix dry ingredients together.</li>
+        <li>Add eggs and milk, stir well.</li>
+        <li>Pour mixture into a cake pan.</li>
+        <li>Bake for 30 minutes.</li>
+      </ol>
+
+      <div class="controls">
+        <button class="action-btn startBtn">Start Cooking</button>
+        <button class="action-btn nextBtn" disabled>Next Step</button>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress"></div>
+      </div>
+    </div>
+
+    <!-- Fruit Smoothie -->
+    <div class="card" id="div2">
+      <h2>Fruit Smoothie</h2>
+      <img src="sm.jpg" alt="Fruit Smoothie" class="recipe-img">
+      <ul>
+        <li>Time: 10 min</li>
+      </ul>
+
+      <button class="toggle-btn toggleIngredients">Show Ingredients</button>
+      <ul class="ingredients hidden">
+        <li>1 banana</li>
+        <li>1/2 cup yogurt</li>
+        <li>1/2 cup milk</li>
+        <li>1/2 cup mixed fruits (mango, berries, etc.)</li>
+        <li>1 tbsp honey</li>
+      </ul>
+
+      <button class="toggle-btn toggleSteps">Show Steps</button>
+      <ol class="steps hidden">
+        <li>Add all ingredients into a blender.</li>
+        <li>Blend until smooth.</li>
+        <li>Pour into a glass.</li>
+        <li>Serve chilled.</li>
+      </ol>
+
+      <div class="controls">
+        <button class="action-btn startBtn">Start Cooking</button>
+        <button class="action-btn nextBtn" disabled>Next Step</button>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress"></div>
+      </div>
+    </div>
+
+    <!-- Paneer Butter Masala -->
+    <div class="card" id="div3">
+      <h2>Paneer Butter Masala</h2>
+      <img src="paneer.jpg" alt="Paneer" class="recipe-img">
+      <ul>
+        <li>Time: 30 min</li>
+      </ul>
+
+      <button class="toggle-btn toggleIngredients">Show Ingredients</button>
+      <ul class="ingredients hidden">
+        <li>200g paneer cubes</li>
+        <li>2 onions (chopped)</li>
+        <li>2 tomatoes (pureed)</li>
+        <li>2 tbsp butter</li>
+        <li>2 tsp cream</li>
+        <li>Spices: chili powder, garam masala, salt</li>
+      </ul>
+
+      <button class="toggle-btn toggleSteps">Show Steps</button>
+      <ol class="steps hidden">
+        <li>Heat butter and sauté onions until golden.</li>
+        <li>Add tomato puree and spices, cook for 10 mins.</li>
+        <li>Add paneer cubes and mix well.</li>
+        <li>Stir in cream and cook 2 more mins.</li>
+        <li>Serve hot with naan or rice.</li>
+      </ol>
+
+      <div class="controls">
+        <button class="action-btn startBtn">Start Cooking</button>
+        <button class="action-btn nextBtn" disabled>Next Step</button>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress"></div>
+      </div>
+    </div>
+
+    <!-- Poha -->
+    <div class="card" id="div4">
+      <h2>Poha</h2>
+      <img src="poha.jpg" alt="Poha" class="recipe-img">
+      <ul>
+        <li>Time: 15 min</li>
+      </ul>
+
+      <button class="toggle-btn toggleIngredients">Show Ingredients</button>
+      <ul class="ingredients hidden">
+        <li>2 cups flattened rice (poha)</li>
+        <li>1 onion (chopped)</li>
+        <li>1 green chili</li>
+        <li>1/2 tsp mustard seeds</li>
+        <li>1 tbsp oil</li>
+        <li>Coriander leaves for garnish</li>
+      </ul>
+
+      <button class="toggle-btn toggleSteps">Show Steps</button>
+      <ol class="steps hidden">
+        <li>Wash poha and drain water.</li>
+        <li>Heat oil, add mustard seeds, onion, and chili.</li>
+        <li>Add poha and mix gently.</li>
+        <li>Cook for 2-3 mins.</li>
+        <li>Garnish with coriander and serve.</li>
+      </ol>
+
+      <div class="controls">
+        <button class="action-btn startBtn">Start Cooking</button>
+        <button class="action-btn nextBtn" disabled>Next Step</button>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- JavaScript -->
+  <script>
+    document.querySelectorAll(".card").forEach((card) => {
+      const ingredientsBtn = card.querySelector(".toggleIngredients");
+      const stepsBtn = card.querySelector(".toggleSteps");
+      const ingredients = card.querySelector(".ingredients");
+      const steps = card.querySelector(".steps");
+      const startBtn = card.querySelector(".startBtn");
+      const nextBtn = card.querySelector(".nextBtn");
+      const progress = card.querySelector(".progress");
+
+      let currentStep = 0;
+
+      ingredientsBtn.addEventListener("click", () => {
+        ingredients.classList.toggle("hidden");
+        ingredientsBtn.textContent = ingredients.classList.contains("hidden")
+          ? "Show Ingredients" : "Hide Ingredients";
+      });
+
+      stepsBtn.addEventListener("click", () => {
+        steps.classList.toggle("hidden");
+        stepsBtn.textContent = steps.classList.contains("hidden")
+          ? "Show Steps" : "Hide Steps";
+      });
+
+      startBtn.addEventListener("click", () => {
+        currentStep = 0;
+        highlightStep();
+        nextBtn.disabled = false;
+        progress.style.width = `${100 / steps.children.length}%`;
+      });
+
+      nextBtn.addEventListener("click", () => {
+        if (currentStep < steps.children.length - 1) {
+          currentStep++;
+          highlightStep();
+          progress.style.width = `${((currentStep + 1) / steps.children.length) * 100}%`;
+        } else {
+          nextBtn.disabled = true;
+        }
+      });
+
+      function highlightStep() {
+        [...steps.children].forEach((li, index) => {
+          li.classList.toggle("active", index === currentStep);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
